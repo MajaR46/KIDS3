@@ -1,0 +1,24 @@
+# Shrani kot: .github/workflows/pozdrav.yml
+# Ko kdorkoli odpre nov issue, bot nanj samodejno odgovori s komentarjem.
+
+name: Pozdrav ob novem issueju
+
+on:
+  issues:
+    types: [opened]        # samo ob odprtju novega issueja
+
+permissions:
+  issues: write            # potrebno za pisanje komentarja
+
+jobs:
+  pozdrav:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Napiši komentar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          AVTOR: ${{ github.event.issue.user.login }}
+          STEVILKA: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$STEVILKA" --body "Pozdravljeni, @$AVTOR! Hvala za prijavo. Ekipa DomGrad si bo zadevo ogledala v kratkem."
